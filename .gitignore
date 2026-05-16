@@ -1,0 +1,15 @@
+node_modules/
+.playwright-browsers/
+.env
+
+# Playwright artifacts
+desktop-e2e-qa/playwright-report/
+desktop-e2e-qa/test-results/
+
+# Vitest artifacts
+E2E-TestSuite/coverage/
+
+# OS/editor metadata
+.DS_Store
+.idea/
+.vscode/settings.json

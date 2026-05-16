@@ -1,0 +1,28 @@
+{
+  "name": "desktop-playwright-suite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-application Playwright and Vitest regression suites for AuraSafe, RadiantroofFocus, QuantumIDE, and IntentFlow.",
+  "scripts": {
+    "test:e2e": "npm run test:e2e:managed",
+    "test:e2e:external": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --config desktop-e2e-qa/playwright.config.js",
+    "test:e2e:managed": "npm run test:e2e:managed:aurasafe && npm run test:e2e:managed:radiantroof && npm run test:e2e:managed:intentflow && npm run test:e2e:managed:quantumide",
+    "test:e2e:managed:aurasafe": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --config desktop-e2e-qa/playwright.aurasafe.config.js",
+    "test:e2e:managed:radiantroof": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --config desktop-e2e-qa/playwright.radiantroof.config.js",
+    "test:e2e:managed:intentflow": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --config desktop-e2e-qa/playwright.intentflow.config.js",
+    "test:e2e:managed:quantumide": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --config desktop-e2e-qa/playwright.quantumide.config.js",
+    "test:e2e:install": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright install chromium",
+    "test:e2e:ui": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --ui --config desktop-e2e-qa/playwright.config.js",
+    "test:e2e:headed": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --headed --config desktop-e2e-qa/playwright.config.js",
+    "test:e2e:report": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright show-report desktop-e2e-qa/playwright-report",
+    "test:unit": "vitest run --config E2E-TestSuite/vitest.config.js",
+    "test:unit:watch": "vitest --config E2E-TestSuite/vitest.config.js",
+    "test:all": "npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "dotenv": "^17.3.1",
+    "vitest": "^4.0.15"
+  }
+}
