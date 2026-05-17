@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../fixtures/intentflowReporting.js';
 import {
   collectRuntimeErrors,
   expectNoRuntimeErrors,
@@ -12,14 +12,14 @@ test.describe('IntentFlow web regression', () => {
     skipWhenMissingBaseURL(baseURL, 'IntentFlow');
   });
 
-  test('renders the login shell without browser runtime errors', async ({ page }) => {
+  test('should render the login shell without browser runtime errors', async ({ page }) => {
     const errors = await collectRuntimeErrors(page);
     await expectStableDocument(page, '/login/');
     await expectTitleOrHeading(page, /IntentFlow|login|budget|finance|money/i);
     await expectNoRuntimeErrors(errors);
   });
 
-  test('renders settings as a critical desktop workflow', async ({ page }) => {
+  test('should render settings as a critical desktop workflow', async ({ page }) => {
     const errors = await collectRuntimeErrors(page);
     await expectStableDocument(page, '/settings/');
     await expectTitleOrHeading(page, /settings|IntentFlow|backup/i);

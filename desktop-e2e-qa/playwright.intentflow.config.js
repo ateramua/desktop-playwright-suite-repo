@@ -11,6 +11,7 @@ export default defineConfig({
     ['list'],
     ['html', { outputFolder: 'playwright-report/intentflow', open: 'never' }],
     ['junit', { outputFile: 'test-results/intentflow/junit.xml' }],
+    ['allure-playwright', { resultsDir: 'desktop-e2e-qa/allure-results/intentflow' }],
   ],
   webServer: {
     command: 'node desktop-e2e-qa/scripts/serve-managed-static.mjs intentflow',

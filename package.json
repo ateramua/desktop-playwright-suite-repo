@@ -16,12 +16,17 @@
     "test:e2e:ui": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --ui --config desktop-e2e-qa/playwright.config.js",
     "test:e2e:headed": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test --headed --config desktop-e2e-qa/playwright.config.js",
     "test:e2e:report": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright show-report desktop-e2e-qa/playwright-report",
+    "test:e2e:report:intentflow": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright show-report desktop-e2e-qa/playwright-report/intentflow",
+    "test:e2e:allure:intentflow": "allure generate desktop-e2e-qa/allure-results/intentflow --clean -o desktop-e2e-qa/allure-report/intentflow",
+    "test:e2e:allure:open:intentflow": "allure open desktop-e2e-qa/allure-report/intentflow",
     "test:unit": "vitest run --config E2E-TestSuite/vitest.config.js",
     "test:unit:watch": "vitest --config E2E-TestSuite/vitest.config.js",
     "test:all": "npm run test:unit && npm run test:e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
+    "allure-commandline": "^2.41.0",
+    "allure-playwright": "^3.8.0",
     "dotenv": "^17.3.1",
     "vitest": "^4.0.15"
   }

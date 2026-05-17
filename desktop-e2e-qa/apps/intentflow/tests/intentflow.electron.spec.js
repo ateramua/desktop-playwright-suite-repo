@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../fixtures/intentflowReporting.js';
 import {
   expectElectronWindowReady,
   launchElectronFromRoot,
@@ -6,7 +6,7 @@ import {
 } from '../../../shared/electronAssertions.js';
 
 test.describe('IntentFlow Electron regression', () => {
-  test('launches the desktop shell when Electron E2E is enabled', async () => {
+  test('should launch the desktop shell when Electron E2E is enabled', async () => {
     skipUnlessElectronEnabled(process.env.INTENTFLOW_ELECTRON_ROOT, 'IntentFlow');
 
     const app = await launchElectronFromRoot(process.env.INTENTFLOW_ELECTRON_ROOT, {
